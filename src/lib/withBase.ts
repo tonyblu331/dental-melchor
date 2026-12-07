@@ -1,11 +1,10 @@
 /** Prefix a site path for Astro `base` (e.g. GitHub Pages project site). */
 export function withBase(path: string): string {
-  const base = import.meta.env.BASE_URL || '/';
+  const raw = import.meta.env.BASE_URL || '/';
+  const base = raw.endsWith('/') ? raw : `${raw}/`;
   if (path.startsWith('/#')) {
-    return `${base.replace(/\/$/, '')}${path}`;
+    return `${base.slice(0, -1)}${path}`;
   }
-  if (path.startsWith('/')) {
-    return `${base}${path.slice(1)}`;
-  }
-  return `${base}${path}`;
+  const normalized = path.startsWith('/') ? path.slice(1) : path;
+  return `${base}${normalized}`;
 }
