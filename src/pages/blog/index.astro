@@ -4,8 +4,6 @@ import { getCollection } from 'astro:content';
 import { documentTitle, pageDescription } from '../../content/page';
 import { formatDate } from '../../content/text';
 import Base from '../../layouts/Base.astro';
-import { withBase } from '../../lib/withBase';
-
 const posts = (await getCollection('blog')).sort(
   (left, right) => right.data.date.valueOf() - left.data.date.valueOf(),
 );
@@ -16,7 +14,7 @@ const posts = (await getCollection('blog')).sort(
     <main class="inset pt-32 pb-section min-[800px]:pt-28" id="contenido">
       <h1 class="text-title">La consulta</h1>
       <p class="mt-4 max-w-copy">
-        <a class="underline underline-offset-[0.18em]" href={withBase('/')}>
+        <a class="underline underline-offset-[0.18em]" href={import.meta.env.BASE_URL}>
           El texto para agendar está en el inicio.
         </a>
       </p>
@@ -28,7 +26,7 @@ const posts = (await getCollection('blog')).sort(
                 {formatDate(post.data.date)}
               </p>
               <h2 class="mt-2 text-title">
-                <a class="no-underline" href={withBase(`/blog/${post.id}`)}>{post.data.title}</a>
+                <a class="no-underline" href={`${import.meta.env.BASE_URL}blog/${post.id}`}>{post.data.title}</a>
               </h2>
               <p class="measure mt-2">{post.data.description}</p>
             </li>
