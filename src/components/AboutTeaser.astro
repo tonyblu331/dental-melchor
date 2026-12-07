@@ -1,13 +1,12 @@
 ---
 import { about } from '../content/about';
-import { withBase } from '../lib/withBase';
 ---
 
 <section class="inset pb-section" aria-labelledby="about-title">
-  <a class="relative block min-h-[68dvh] overflow-hidden rounded-card no-underline" href={withBase('/nosotros')}>
+  <a class="relative block min-h-[68dvh] overflow-hidden rounded-card no-underline" href={`${import.meta.env.BASE_URL}nosotros`}>
     <img
       class="absolute inset-0 h-full w-full object-cover"
-      src={withBase('/images/hero.jpg')}
+      src={`${import.meta.env.BASE_URL}images/hero.jpg`}
       alt="Imagen provisional del espacio de la consulta, sin pacientes."
       width="1600"
       height="900"

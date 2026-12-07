@@ -2,8 +2,6 @@
 import { clinic } from '../content/clinic';
 import { treatmentImage } from '../content/images';
 import { page } from '../content/page';
-import { withBase } from '../lib/withBase';
-
 const section = page.sections.consulta;
 const treatments = clinic.treatments.value;
 const first = treatments[0];
@@ -22,7 +20,7 @@ const first = treatments[0];
           data-name={treatment.name}
           data-summary={treatment.summary}
           data-image={treatmentImage(treatment.id)}
-          data-href={withBase(`/tratamientos/${treatment.id}`)}
+          data-href={`${import.meta.env.BASE_URL}tratamientos/${treatment.id}`}
           aria-pressed={index === 0 ? 'true' : 'false'}
         >
           {treatment.name}
@@ -53,7 +51,7 @@ const first = treatments[0];
       <a
         class="mt-6 text-ui underline underline-offset-[0.18em]"
         data-stage-more
-        href={withBase(`/tratamientos/${first.id}`)}
+        href={`${import.meta.env.BASE_URL}tratamientos/${first.id}`}
       >
         {page.more}
       </a>
