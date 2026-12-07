@@ -1,0 +1,57 @@
+---
+import { clinic } from '../content/clinic';
+import { treatmentImage } from '../content/images';
+import { page } from '../content/page';
+
+const section = page.sections.consulta;
+const treatments = clinic.treatments.value;
+const first = treatments[0];
+---
+
+<section class="inset py-section" id={section.id} aria-labelledby={`${section.id}-title`} data-consulta>
+  <h2 id={`${section.id}-title`} class="mb-8 text-title text-balance" data-rise>{section.title}</h2>
+  <div class="flex snap-x gap-2 overflow-x-auto" role="tablist" aria-label={section.title} data-edge>
+    {
+      treatments.map((treatment, index) => (
+        <button
+          class="press radius-inner shrink-0 snap-start bg-raised px-4 py-3 text-ui aria-pressed:bg-foreground aria-pressed:text-background"
+          type="button"
+          role="tab"
+          data-treatment={treatment.id}
+          data-name={treatment.name}
+          data-summary={treatment.summary}
+          data-image={treatmentImage(treatment.id)}
+          data-href={`/tratamientos/${treatment.id}`}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {treatment.name}
+        </button>
+      ))
+    }
+  </div>
+  <div
+    class="mt-4 grid overflow-hidden rounded-card bg-raised min-[800px]:h-[clamp(22rem,52dvh,34rem)] min-[800px]:grid-cols-2"
+    data-stage
+  >
+    <div class="relative aspect-[4/3] overflow-hidden min-[800px]:aspect-auto min-[800px]:h-full">
+      <img
+        class="absolute inset-0 h-full w-full object-cover"
+        data-stage-image
+        src={treatmentImage(first.id)}
+        alt={`Imagen provisional para ${first.name}.`}
+        width="1200"
+        height="900"
+      />
+    </div>
+    <div
+      class="flex h-[13.5rem] flex-col justify-center overflow-hidden px-6 min-[800px]:h-full min-[800px]:px-10"
+      data-stage-copy
+    >
+      <h3 class="text-title" data-stage-name>{first.name}</h3>
+      <p class="mt-4 line-clamp-4" data-stage-summary>{first.summary}</p>
+      <a class="mt-6 text-ui underline underline-offset-[0.18em]" data-stage-more href={`/tratamientos/${first.id}`}>
+        {page.more}
+      </a>
+    </div>
+  </div>
+</section>

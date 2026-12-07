@@ -1,0 +1,37 @@
+---
+import Shell from '../../components/Shell.astro';
+import { getCollection } from 'astro:content';
+import { documentTitle, pageDescription } from '../../content/page';
+import { formatDate } from '../../content/text';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (left, right) => right.data.date.valueOf() - left.data.date.valueOf(),
+);
+---
+
+<Base title={documentTitle()} description={pageDescription()}>
+  <Shell>
+    <main class="inset pt-32 pb-section min-[800px]:pt-28" id="contenido">
+      <h1 class="text-title">La consulta</h1>
+      <p class="mt-4 max-w-copy">
+        <a class="underline underline-offset-[0.18em]" href="/">El texto para agendar está en el inicio.</a>
+      </p>
+      <ul class="mt-10 grid max-w-copy list-none gap-8 p-0">
+        {
+          posts.map((post) => (
+            <li>
+              <p>
+                {formatDate(post.data.date)}
+              </p>
+              <h2 class="mt-2 text-title">
+                <a class="no-underline" href={`/blog/${post.id}`}>{post.data.title}</a>
+              </h2>
+              <p class="measure mt-2">{post.data.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </Shell>
+</Base>

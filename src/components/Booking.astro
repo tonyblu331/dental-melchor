@@ -1,0 +1,95 @@
+---
+import { clinic } from '../content/clinic';
+import { page } from '../content/page';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const slots = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'];
+---
+
+<div
+  class="fixed inset-0 z-50 flex items-end justify-center bg-foreground/50 p-3 min-[800px]:items-center min-[800px]:p-8"
+  data-booking
+  hidden
+>
+  <div
+    class="rounded-card grid max-h-[min(44rem,calc(100dvh-1.5rem))] w-full max-w-[56rem] gap-8 overflow-y-auto bg-raised p-6 outline-none min-[800px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]"
+    data-booking-panel
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-title"
+    tabindex="-1"
+  >
+    <div class="flex items-center justify-between gap-4 min-[800px]:col-span-2">
+      <h2 id="booking-title" class="text-title">{page.book}</h2>
+      <button class="press text-ui" type="button" data-booking-close>Cerrar</button>
+    </div>
+    <div>
+      <div class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+        <button class="press text-ui whitespace-nowrap disabled:opacity-30" type="button" data-booking-prev>Anterior</button>
+        <p class="text-center text-ui whitespace-nowrap" data-booking-month></p>
+        <button class="press text-ui whitespace-nowrap" type="button" data-booking-next>Siguiente</button>
+      </div>
+      <div class="mt-4 grid grid-cols-7 gap-1 text-center text-ui">
+        {weekdays.map((day) => <span>{day}</span>)}
+      </div>
+      <div class="mt-1 grid grid-cols-7 gap-1" data-booking-days></div>
+      <div class="mt-6 flex flex-wrap gap-2">
+        {
+          slots.map((slot) => (
+            <button
+              class="press radius-inner bg-background px-3 py-2 text-ui tabular-nums aria-pressed:bg-foreground aria-pressed:text-background"
+              type="button"
+              data-slot={slot}
+              aria-pressed="false"
+            >
+              {slot}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <div class="grid content-start gap-6">
+      <div>
+        <h3 class="text-title">Tarifario</h3>
+        <p class="measure mt-2">
+          Desde: a confirmar por WhatsApp, después de ver el caso. No hay un precio cerrado publicado.
+        </p>
+        <ul class="mt-4 list-none p-0">
+          {
+            clinic.treatments.value.map((treatment) => (
+              <li class="border-t border-line">
+                <button
+                  class="flex w-full items-baseline justify-between gap-4 py-2.5 text-left text-ui aria-pressed:text-foreground"
+                  type="button"
+                  data-fee={treatment.name}
+                  aria-pressed="false"
+                >
+                  <span>{treatment.name}</span>
+                  <span>A confirmar</span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="max-w-copy">
+        Lo atiende el Dr. Melchor Fernández o un odontólogo de su equipo, en el local {clinic.local.value}.
+      </p>
+      <p class="measure" data-booking-preview></p>
+      <a
+        class="radius-inner inline-flex w-fit items-center gap-2 bg-foreground px-3.5 py-2.5 text-ui text-background no-underline"
+        data-booking-send
+        href={clinic.whatsappUrl.value}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <WhatsAppIcon />
+        Escribir por WhatsApp
+      </a>
+      <p class="measure">
+        En ese mismo chat responde el asistente de la consulta. Por ahí también se puede dejar la cita.
+      </p>
+    </div>
+  </div>
+</div>

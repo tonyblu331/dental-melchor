@@ -1,0 +1,94 @@
+---
+import { clinic } from '../content/clinic';
+import { page } from '../content/page';
+import FacebookIcon from './FacebookIcon.astro';
+import InstagramIcon from './InstagramIcon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const year = new Date().getFullYear();
+const section = page.sections.visita;
+---
+
+<footer
+  class="relative z-20 bg-foreground text-background"
+  id={section.id}
+  aria-labelledby={`${section.id}-title`}
+>
+  <div class="inset py-section">
+    <div class="grid items-start gap-x-10 gap-y-10 min-[800px]:grid-cols-3">
+      <div>
+        <h2 id={`${section.id}-title`} class="text-ui">Visita</h2>
+        <div class="mt-[1lh] grid gap-2">
+          <p>{clinic.addressLine.value}</p>
+          <p>{clinic.street.value}</p>
+          <a class="link-line w-fit" href={clinic.map.value.url} target="_blank" rel="noopener noreferrer">
+            {page.map}
+          </a>
+        </div>
+        <div class="mt-[1lh] grid gap-2">
+          {
+            clinic.hours.value.map((row) => (
+              <p>
+                {row.days}, {row.time}
+              </p>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <h2 class="text-ui">Contacto</h2>
+        <div class="mt-[1lh] grid gap-2">
+          <a class="link-line w-fit" href={`tel:${clinic.phoneE164.value}`}>
+            {clinic.phoneDisplay.value}
+          </a>
+          <a class="link-line w-fit" href={`mailto:${clinic.email.value}`}>
+            {clinic.email.value}
+          </a>
+          <div class="flex items-center gap-4">
+            <a
+              class="inline-flex"
+              href={clinic.whatsappUrl.value}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={page.whatsapp}
+            >
+              <WhatsAppIcon />
+            </a>
+            <a
+              class="inline-flex"
+              href={clinic.facebookUrl.value}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={page.facebook}
+            >
+              <FacebookIcon />
+            </a>
+            <span class="inline-flex" role="img" aria-label={page.instagram}>
+              <InstagramIcon />
+            </span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-ui">
+          <a class="link-line" href="/tratamientos">Tratamientos</a>
+        </h2>
+        <ul class="mt-[1lh] grid gap-2 p-0 min-[800px]:grid-cols-2 min-[800px]:gap-x-8">
+          {
+            clinic.treatments.value.map((treatment) => (
+              <li>
+                <a class="link-line" href={`/tratamientos/${treatment.id}`}>
+                  {treatment.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="inset flex items-center justify-between gap-x-8 border-t border-background/20 py-5">
+    <p>{clinic.name.value}</p>
+    <p class="tabular-nums">{year}</p>
+  </div>
+</footer>

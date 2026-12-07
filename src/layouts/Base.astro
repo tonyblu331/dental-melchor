@@ -1,0 +1,45 @@
+---
+import '@fontsource/schibsted-grotesk/latin-400.css';
+import '@fontsource/schibsted-grotesk/latin-500.css';
+import 'lenis/dist/lenis.css';
+import { page } from '../content/page';
+import { withBase } from '../lib/withBase';
+import { themeColor } from '../styles/theme';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content={themeColor} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a
+      class="absolute top-3 left-5 z-40 -translate-y-[150%] bg-foreground px-3 py-2 text-background no-underline focus:translate-none"
+      href={`#${page.mainId}`}>{page.skip}</a
+    >
+    <slot />
+    <script>
+      import { startBooking } from '../scripts/booking';
+      import { startMotion } from '../scripts/motion';
+      import { startScroll } from '../scripts/scroll';
+      startScroll();
+      startMotion();
+      startBooking();
+    </script>
+  </body>
+</html>

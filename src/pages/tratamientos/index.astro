@@ -1,0 +1,37 @@
+---
+import Shell from '../../components/Shell.astro';
+import Text from '../../components/Text.astro';
+import { clinic } from '../../content/clinic';
+import { documentTitle, pageDescription } from '../../content/page';
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title={`Tratamientos · ${documentTitle()}`} description={pageDescription()}>
+  <Shell>
+    <main class="inset pt-32 pb-section min-[800px]:pt-28" id="contenido">
+      <h1 class="text-display text-balance">Tratamientos</h1>
+      <Text class="mt-6">
+        <p>
+          En la página principal está el resumen. Cada tratamiento tiene su página, con lo que se hace y dónde se
+          atiende.
+        </p>
+      </Text>
+      <ul class="mt-10 list-none p-0">
+        {
+          clinic.treatments.value.map((treatment) => (
+            <li class="border-t border-line py-5">
+              <h2 class="text-title">
+                <a class="no-underline" href={`/tratamientos/${treatment.id}`}>
+                  {treatment.name}
+                </a>
+              </h2>
+              <Text class="mt-2">
+                <p>{treatment.summary}</p>
+              </Text>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </Shell>
+</Base>

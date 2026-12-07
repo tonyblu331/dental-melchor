@@ -1,0 +1,16 @@
+---
+import { firstVisit } from '../content/first-visit';
+---
+
+<section class="inset pb-section" id={firstVisit.id} aria-labelledby={`${firstVisit.id}-title`}>
+  <h2 id={`${firstVisit.id}-title`} class="text-display text-balance" data-fill>{firstVisit.title}</h2>
+  <div class="mt-[2lh]">
+    {
+      firstVisit.paragraphs.map((paragraph) => (
+        <p class="mt-[1lh] first:mt-0" data-fill>
+          {paragraph}
+        </p>
+      ))
+    }
+  </div>
+</section>

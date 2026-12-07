@@ -1,0 +1,47 @@
+---
+import { questions } from '../content/faq';
+import { page } from '../content/page';
+import Text from './Text.astro';
+
+const section = page.sections.preguntas;
+---
+
+<section class="inset py-section" id={section.id} aria-labelledby={`${section.id}-title`} data-faq>
+  <h2 id={`${section.id}-title`} class="text-title text-balance" data-rise>
+    {section.title}
+  </h2>
+  <div class="mt-[2lh] border-t border-line">
+      {
+        questions.map((item) => (
+          <div class="border-b border-line">
+            <h3>
+              <button
+                class="flex w-full items-center justify-between gap-6 py-4 text-left"
+                type="button"
+                data-accordion
+                aria-expanded="false"
+                aria-controls={`faq-${item.id}`}
+              >
+                {item.question}
+                <svg
+                  class="size-4 shrink-0 transition-transform duration-200 ease-out motion-reduce:transition-none"
+                  data-plus
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path d="M8 1.5v13M1.5 8h13" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </button>
+            </h3>
+            <div id={`faq-${item.id}`} data-accordion-panel>
+              <div>
+                <Text class="pb-4">
+                  <p>{item.answer}</p>
+                </Text>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import AboutTeaser from '../components/AboutTeaser.astro';
+import Cases from '../components/Cases.astro';
+import Faq from '../components/Faq.astro';
+import FirstVisit from '../components/FirstVisit.astro';
+import Hero from '../components/Hero.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import Services from '../components/Services.astro';
+import Shell from '../components/Shell.astro';
+import { documentTitle, page, pageDescription } from '../content/page';
+import { clinicJsonLd } from '../content/seo';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={documentTitle()} description={pageDescription()}>
+  <Shell>
+    <main id={page.mainId}>
+      <Hero />
+      <Services />
+      <ServiceGrid />
+      <FirstVisit />
+      <Cases />
+      <AboutTeaser />
+      <Faq />
+    </main>
+  </Shell>
+  <script type="application/ld+json" set:html={clinicJsonLd()} />
+</Base>

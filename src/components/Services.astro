@@ -1,0 +1,46 @@
+---
+import { featuredTreatments, otherTreatments } from '../content/clinic';
+import { treatmentImage } from '../content/images';
+import { page } from '../content/page';
+
+const section = page.sections.servicios;
+---
+
+<section class="inset py-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+  <h2 id={`${section.id}-title`} class="text-title text-balance" data-rise>{section.title}</h2>
+  <ul class="mt-[2lh] grid list-none gap-3 p-0 min-[800px]:grid-cols-3">
+    {
+      featuredTreatments().map((treatment) => (
+        <li>
+          <a
+            class="group block h-full overflow-hidden rounded-card bg-raised no-underline"
+            href={`/tratamientos/${treatment.id}`}
+          >
+            <img
+              class="aspect-[4/3] w-full object-cover"
+              src={treatmentImage(treatment.id)}
+              alt={`Imagen provisional para ${treatment.name}.`}
+              width="800"
+              height="600"
+            />
+            <div class="px-4 py-4">
+              <h3 class="link-line w-fit text-title">{treatment.name}</h3>
+              <p class="mt-2">{treatment.summary}</p>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <ul class="mt-[2lh] flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
+    {
+      otherTreatments().map((treatment) => (
+        <li>
+          <a class="link-line" href={`/tratamientos/${treatment.id}`}>
+            {treatment.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

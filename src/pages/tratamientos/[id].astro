@@ -1,0 +1,44 @@
+---
+import Shell from '../../components/Shell.astro';
+import Text from '../../components/Text.astro';
+import { clinic } from '../../content/clinic';
+import type { Treatment } from '../../content/clinic';
+import { treatmentImage } from '../../content/images';
+import { documentTitle } from '../../content/page';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return clinic.treatments.value.map((treatment) => ({
+    params: { id: treatment.id },
+    props: { treatment },
+  }));
+}
+
+interface Props {
+  treatment: Treatment;
+}
+
+const { treatment } = Astro.props;
+const paragraphs = treatment.detail.split('\n\n');
+---
+
+<Base title={`${treatment.name} · ${documentTitle()}`} description={treatment.summary}>
+  <Shell>
+    <main class="inset pt-32 pb-section min-[800px]:pt-28" id="contenido">
+      <h1 class="text-display text-balance">{treatment.name}</h1>
+      <Text class="mt-6">
+        <p>{treatment.summary}</p>
+      </Text>
+      <img
+        class="mt-8 aspect-[16/9] w-full rounded-card object-cover"
+        src={treatmentImage(treatment.id)}
+        alt={`Imagen provisional para ${treatment.name}.`}
+        width="1600"
+        height="900"
+      />
+      <Text class="mt-8">
+        {paragraphs.map((paragraph) => <p class="mt-4 first:mt-0">{paragraph}</p>)}
+      </Text>
+    </main>
+  </Shell>
+</Base>

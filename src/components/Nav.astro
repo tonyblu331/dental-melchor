@@ -1,0 +1,171 @@
+---
+import { clinic } from '../content/clinic';
+import { treatmentImage } from '../content/images';
+import { page } from '../content/page';
+import Button from './Button.astro';
+
+const preview = clinic.treatments.value[0];
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-30 border-b border-line bg-background text-foreground transition-colors duration-200 motion-reduce:transition-none"
+  data-nav
+>
+  <div class="inset grid grid-cols-2 items-center gap-y-3 py-3 min-[800px]:grid-cols-[1fr_auto_1fr]">
+    <a
+      class="link-line text-ui text-inherit min-[800px]:justify-self-start"
+      href={`/#${page.heroId}`}
+    >
+      {clinic.nameLines.value[0]}
+    </a>
+    <div class="flex items-center justify-end gap-2 min-[800px]:col-start-3">
+      <Button label={page.book} booking />
+      <button
+        class="press grid size-11 place-items-center border border-current min-[800px]:hidden"
+        type="button"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="site-menu"
+        aria-label="Menú"
+      >
+        <span class="flex w-5 flex-col gap-1.5" aria-hidden="true">
+          <span class="h-px w-full bg-current"></span>
+          <span class="h-px w-full bg-current"></span>
+          <span class="h-px w-full bg-current"></span>
+        </span>
+      </button>
+    </div>
+    <nav
+      class="col-span-2 hidden justify-center min-[800px]:col-span-1 min-[800px]:col-start-2 min-[800px]:row-start-1 min-[800px]:flex"
+      aria-label="Secciones"
+    >
+      <ul class="flex items-center gap-5">
+        {
+          page.nav.map((item) =>
+            item.href === '/tratamientos' ? (
+              <li class="static" data-treat-menu>
+                <a
+                  class="link-line text-ui text-inherit"
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+                <div
+                  class="absolute inset-x-0 top-full z-40 px-[max(1.25rem,calc((100%-72rem)/2))] pt-2"
+                  data-treat-panel
+                >
+                  <div
+                    class="mx-auto grid w-[min(42rem,100%)] overflow-hidden rounded-card bg-raised min-[800px]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
+                  >
+                    <ul class="list-none p-2">
+                      {clinic.treatments.value.map((treatment) => (
+                        <li>
+                          <a
+                            class="block rounded-[0.25rem] px-3 py-2 text-ui no-underline hover:bg-background"
+                            href={`/tratamientos/${treatment.id}`}
+                            data-preview
+                            data-name={treatment.name}
+                            data-summary={treatment.summary}
+                            data-image={treatmentImage(treatment.id)}
+                          >
+                            {treatment.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <figure class="hidden min-h-full min-[800px]:block">
+                      <img
+                        class="h-44 w-full object-cover"
+                        data-preview-image
+                        src={treatmentImage(preview.id)}
+                        alt={`Imagen provisional para ${preview.name}.`}
+                        width="800"
+                        height="500"
+                      />
+                      <figcaption class="px-4 py-4">
+                        <p class="text-ui" data-preview-name>
+                          {preview.name}
+                        </p>
+                        <p class="measure mt-2" data-preview-text>
+                          {preview.summary}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </li>
+            ) : (
+              <li>
+                <a
+                  class="link-line text-ui text-inherit"
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )
+        }
+      </ul>
+    </nav>
+  </div>
+  <div
+    id="site-menu"
+    class="fixed inset-0 z-[60] flex h-[100dvh] flex-col bg-foreground text-background"
+    data-menu
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menú"
+    hidden
+  >
+    <div class="inset flex justify-end py-3">
+      <button
+        class="press grid size-11 place-items-center border border-current"
+        type="button"
+        data-menu-close
+        aria-label="Cerrar"
+      >
+        <svg class="size-5" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="inset min-h-0 flex-1 overflow-y-auto overscroll-contain pb-10">
+      <a class="block overflow-hidden border-t border-background/40 no-underline" href="/tratamientos">
+        <span class="block py-3 text-display" data-menu-line style="transition-delay: 30ms">Tratamientos</span>
+      </a>
+      <ul class="list-none p-0">
+        {
+          clinic.treatments.value.map((treatment, index) => (
+            <li class="overflow-hidden border-t border-background/25">
+              <a class="block no-underline" href={`/tratamientos/${treatment.id}`}>
+                <span
+                  class="block py-3 text-title"
+                  data-menu-line
+                  style={`transition-delay: ${(index + 2) * 30}ms`}
+                >
+                  {treatment.name}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        page.nav
+          .filter((item) => item.href !== '/tratamientos')
+          .map((item, index) => (
+            <a class="block overflow-hidden border-t border-background/40 no-underline" href={item.href}>
+              <span
+                class="block py-3 text-display"
+                data-menu-line
+                style={`transition-delay: ${(clinic.treatments.value.length + 2 + index) * 30}ms`}
+              >
+                {item.label}
+              </span>
+            </a>
+          ))
+      }
+    </div>
+  </div>
+</header>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  label: string;
+  href?: string;
+  external?: boolean;
+  booking?: boolean;
+  tone?: 'ink' | 'paper';
+}
+
+const { label, href, external = false, booking = false, tone = 'ink' } = Astro.props;
+const toneClass =
+  tone === 'paper'
+    ? 'bg-background text-foreground'
+    : 'bg-foreground text-background';
+const classes = `press radius-inner inline-flex items-center gap-2 px-3.5 py-2.5 text-ui no-underline whitespace-nowrap ${toneClass}`;
+---
+
+{
+  booking ? (
+    <button class={classes} type="button" data-book>
+      {label}
+    </button>
+  ) : (
+    <a
+      class={classes}
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
+      {label}
+    </a>
+  )
+}

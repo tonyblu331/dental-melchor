@@ -1,0 +1,33 @@
+---
+import { about } from '../content/about';
+import { withBase } from '../lib/withBase';
+---
+
+<section class="inset pb-section" aria-labelledby="about-title">
+  <a class="relative block min-h-[68dvh] overflow-hidden rounded-card no-underline" href={withBase('/nosotros')}>
+    <img
+      class="absolute inset-0 h-full w-full object-cover"
+      src={withBase('/images/hero.jpg')}
+      alt="Imagen provisional del espacio de la consulta, sin pacientes."
+      width="1600"
+      height="900"
+    />
+    <div class="hero-scrim absolute inset-0"></div>
+    <div class="relative flex min-h-[68dvh] flex-col justify-end p-8 min-[800px]:p-12">
+      <h2 id="about-title" class="text-display max-w-[8em] text-balance text-background" data-rise>
+        El doctor y el equipo
+      </h2>
+      <p class="mt-6 max-w-[34rem] text-background">{about.lead}</p>
+    </div>
+  </a>
+  <ul class="mt-8 grid list-none gap-8 p-0 min-[800px]:grid-cols-4">
+    {
+      about.equipment.map((item) => (
+        <li>
+          <h3 class="text-title">{item.name}</h3>
+          <p class="mt-2">{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

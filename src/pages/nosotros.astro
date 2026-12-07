@@ -1,0 +1,39 @@
+---
+import Shell from '../components/Shell.astro';
+import Text from '../components/Text.astro';
+import { about } from '../content/about';
+import { documentTitle } from '../content/page';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={`${about.title} · ${documentTitle()}`} description={about.lead}>
+  <Shell>
+    <main class="inset pt-32 pb-section min-[800px]:pt-28" id="contenido">
+      <h1 class="text-display text-balance">{about.title}</h1>
+      <Text class="mt-6">
+        <p>{about.lead}</p>
+      </Text>
+      <h2 class="mt-12 text-title">El doctor</h2>
+      <Text class="mt-4">
+        {about.doctor.map((paragraph) => <p class="mt-4 first:mt-0">{paragraph}</p>)}
+      </Text>
+      <h2 class="mt-12 text-title">Cómo se trabaja</h2>
+      <Text class="mt-4">
+        {about.method.map((paragraph) => <p class="mt-4 first:mt-0">{paragraph}</p>)}
+      </Text>
+      <h2 class="mt-12 text-title">El equipo que se usa</h2>
+      <ul class="mt-4 list-none p-0">
+        {
+          about.equipment.map((item) => (
+            <li class="border-t border-line py-4">
+              <h3 class="text-ui">{item.name}</h3>
+              <Text class="mt-2">
+                <p>{item.text}</p>
+              </Text>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </Shell>
+</Base>

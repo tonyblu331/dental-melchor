@@ -1,0 +1,35 @@
+---
+import { clinic } from '../content/clinic';
+import { treatmentImage } from '../content/images';
+import { page } from '../content/page';
+
+const section = page.sections.trabajo;
+---
+
+<section class="inset pb-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+  <h2 id={`${section.id}-title`} class="text-title">{section.title}</h2>
+  <ul class="mt-[2lh] flex list-none snap-x gap-3 overflow-x-auto p-0" data-edge>
+    {
+      clinic.treatments.value.map((treatment) => (
+        <li class="w-[18rem] shrink-0 snap-start">
+          <a
+            class="group block h-full overflow-hidden rounded-card bg-raised no-underline"
+            href={`/tratamientos/${treatment.id}`}
+          >
+            <img
+              class="aspect-[4/3] w-full object-cover"
+              src={treatmentImage(treatment.id)}
+              alt={`Imagen provisional para ${treatment.name}.`}
+              width="800"
+              height="600"
+            />
+            <div class="px-4 py-4">
+              <h3 class="link-line w-fit text-title">{treatment.name}</h3>
+              <p class="mt-2 line-clamp-3">{treatment.summary}</p>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

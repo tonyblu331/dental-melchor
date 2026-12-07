@@ -1,0 +1,27 @@
+---
+import { clinic } from '../content/clinic';
+import { heroLine, page } from '../content/page';
+import { withBase } from '../lib/withBase';
+---
+
+<section
+  class="relative h-[72dvh] min-h-[28rem]"
+  id={page.heroId}
+  aria-labelledby={page.heroTitleId}
+  data-hero
+>
+  <img
+    class="absolute inset-0 h-full w-full object-cover"
+    src={withBase('/images/hero.jpg')}
+    alt="Imagen provisional de un espacio de consulta, sin pacientes."
+    width="1600"
+    height="900"
+  />
+  <div class="hero-scrim absolute inset-0"></div>
+  <div class="inset relative flex h-full flex-col justify-end pt-28 pb-10" data-hero-copy>
+    <h1 id={page.heroTitleId} class="text-display max-w-[12em] text-balance text-background" data-line>
+      {clinic.name.value}
+    </h1>
+    <p class="measure mt-6 text-background" data-line>{heroLine()}</p>
+  </div>
+</section>
