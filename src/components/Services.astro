@@ -2,6 +2,7 @@
 import { featuredTreatments, otherTreatments } from '../content/clinic';
 import { treatmentImage } from '../content/images';
 import { page } from '../content/page';
+import { withBase } from '../lib/withBase';
 
 const section = page.sections.servicios;
 ---
@@ -14,7 +15,7 @@ const section = page.sections.servicios;
         <li>
           <a
             class="group block h-full overflow-hidden rounded-card bg-raised no-underline"
-            href={`/tratamientos/${treatment.id}`}
+            href={withBase(`/tratamientos/${treatment.id}`)}
           >
             <img
               class="aspect-[4/3] w-full object-cover"
@@ -36,7 +37,7 @@ const section = page.sections.servicios;
     {
       otherTreatments().map((treatment) => (
         <li>
-          <a class="link-line" href={`/tratamientos/${treatment.id}`}>
+          <a class="link-line" href={withBase(`/tratamientos/${treatment.id}`)}>
             {treatment.name}
           </a>
         </li>

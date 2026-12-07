@@ -1,6 +1,7 @@
 ---
 import { clinic } from '../content/clinic';
 import { page } from '../content/page';
+import { withBase } from '../lib/withBase';
 import FacebookIcon from './FacebookIcon.astro';
 import InstagramIcon from './InstagramIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
@@ -71,13 +72,13 @@ const section = page.sections.visita;
       </div>
       <div>
         <h2 class="text-ui">
-          <a class="link-line" href="/tratamientos">Tratamientos</a>
+          <a class="link-line" href={withBase('/tratamientos')}>Tratamientos</a>
         </h2>
         <ul class="mt-[1lh] grid gap-2 p-0 min-[800px]:grid-cols-2 min-[800px]:gap-x-8">
           {
             clinic.treatments.value.map((treatment) => (
               <li>
-                <a class="link-line" href={`/tratamientos/${treatment.id}`}>
+                <a class="link-line" href={withBase(`/tratamientos/${treatment.id}`)}>
                   {treatment.name}
                 </a>
               </li>

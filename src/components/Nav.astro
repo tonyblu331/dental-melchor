@@ -2,6 +2,7 @@
 import { clinic } from '../content/clinic';
 import { treatmentImage } from '../content/images';
 import { page } from '../content/page';
+import { withBase } from '../lib/withBase';
 import Button from './Button.astro';
 
 const preview = clinic.treatments.value[0];
@@ -14,7 +15,7 @@ const preview = clinic.treatments.value[0];
   <div class="inset grid grid-cols-2 items-center gap-y-3 py-3 min-[800px]:grid-cols-[1fr_auto_1fr]">
     <a
       class="link-line text-ui text-inherit min-[800px]:justify-self-start"
-      href={`/#${page.heroId}`}
+      href={withBase(`/#${page.heroId}`)}
     >
       {clinic.nameLines.value[0]}
     </a>
@@ -46,7 +47,7 @@ const preview = clinic.treatments.value[0];
               <li class="static" data-treat-menu>
                 <a
                   class="link-line text-ui text-inherit"
-                  href={item.href}
+                  href={withBase(item.href)}
                 >
                   {item.label}
                 </a>
@@ -62,7 +63,7 @@ const preview = clinic.treatments.value[0];
                         <li>
                           <a
                             class="block rounded-[0.25rem] px-3 py-2 text-ui no-underline hover:bg-background"
-                            href={`/tratamientos/${treatment.id}`}
+                            href={withBase(`/tratamientos/${treatment.id}`)}
                             data-preview
                             data-name={treatment.name}
                             data-summary={treatment.summary}
@@ -98,7 +99,7 @@ const preview = clinic.treatments.value[0];
               <li>
                 <a
                   class="link-line text-ui text-inherit"
-                  href={item.href}
+                  href={withBase(item.href)}
                 >
                   {item.label}
                 </a>
@@ -131,14 +132,14 @@ const preview = clinic.treatments.value[0];
       </button>
     </div>
     <div class="inset min-h-0 flex-1 overflow-y-auto overscroll-contain pb-10">
-      <a class="block overflow-hidden border-t border-background/40 no-underline" href="/tratamientos">
+      <a class="block overflow-hidden border-t border-background/40 no-underline" href={withBase('/tratamientos')}>
         <span class="block py-3 text-display" data-menu-line style="transition-delay: 30ms">Tratamientos</span>
       </a>
       <ul class="list-none p-0">
         {
           clinic.treatments.value.map((treatment, index) => (
             <li class="overflow-hidden border-t border-background/25">
-              <a class="block no-underline" href={`/tratamientos/${treatment.id}`}>
+              <a class="block no-underline" href={withBase(`/tratamientos/${treatment.id}`)}>
                 <span
                   class="block py-3 text-title"
                   data-menu-line
@@ -155,7 +156,7 @@ const preview = clinic.treatments.value[0];
         page.nav
           .filter((item) => item.href !== '/tratamientos')
           .map((item, index) => (
-            <a class="block overflow-hidden border-t border-background/40 no-underline" href={item.href}>
+            <a class="block overflow-hidden border-t border-background/40 no-underline" href={withBase(item.href)}>
               <span
                 class="block py-3 text-display"
                 data-menu-line

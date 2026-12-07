@@ -4,6 +4,7 @@ import Text from '../../components/Text.astro';
 import { clinic } from '../../content/clinic';
 import { documentTitle, pageDescription } from '../../content/page';
 import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/withBase';
 ---
 
 <Base title={`Tratamientos · ${documentTitle()}`} description={pageDescription()}>
@@ -21,7 +22,7 @@ import Base from '../../layouts/Base.astro';
           clinic.treatments.value.map((treatment) => (
             <li class="border-t border-line py-5">
               <h2 class="text-title">
-                <a class="no-underline" href={`/tratamientos/${treatment.id}`}>
+                <a class="no-underline" href={withBase(`/tratamientos/${treatment.id}`)}>
                   {treatment.name}
                 </a>
               </h2>
